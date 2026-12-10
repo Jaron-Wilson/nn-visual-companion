@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Make Your Own Neural Network — a visual journey</title>
+  <meta name="description" content="An interactive, animated companion to Tariq Rashid's 'Make Your Own Neural Network'. Watch neurons, gradients and training come alive.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <span class="brand">my<span class="dot">.</span>nn</span>
+    <div class="links">
+      <a href="#neuron">Neuron</a>
+      <a href="#network">Network</a>
+      <a href="#sigmoid">Activation</a>
+      <a href="#forward">Forward pass</a>
+      <a href="#loss">Loss</a>
+      <a href="#gradient">Gradient descent</a>
+      <a href="#backprop">Backprop</a>
+      <a href="#train">Training</a>
+      <a href="#code">The code</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  <div class="wrap">
+    <span class="kicker">Tariq Rashid · visual companion</span>
+    <h1>Make Your Own<br><span class="grad">Neural Network</span></h1>
+    <p class="lede">An animated walk-through of the whole book. Every idea — neurons,
+      gradients, backpropagation, training — drawn live so you can <em>see</em> the math
+      instead of just reading it.</p>
+    <div style="margin-top:28px">
+      <a class="btn primary" href="#neuron" style="display:inline-block;padding:12px 22px;border-radius:10px;background:var(--accent);color:#14100a;font-weight:700;font-family:var(--mono);font-size:0.85rem">Start with a single neuron</a>
+    </div>
+  </div>
+  <div class="scroll-cue">scroll ↓</div>
+</header>
+
+<!-- ============ NEURON ============ -->
+<section id="neuron">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 1 · Chapter 1</span>
+      <h2>Everything starts with one neuron</h2>
+      <p>A neuron takes several <strong>inputs</strong>, multiplies each by a <strong>weight</strong>,
+        adds them up, and squashes the result through an <strong>activation function</strong>.
+        That's the whole idea — everything else is just doing this millions of times.</p>
+    </div>
+    <div class="figure reveal">
+      <canvas id="neuronCanvas" height="300"></canvas>
+      <div class="controls">
+        <label class="ctrl">x₁ <input type="range" id="nx1" min="-2" max="2" step="0.05" value="1"></label>
+        <label class="ctrl">x₂ <input type="range" id="nx2" min="-2" max="2" step="0.05" value="0.5"></label>
+        <label class="ctrl">w₁ <input type="range" id="nw1" min="-2" max="2" step="0.05" value="0.8"></label>
+        <label class="ctrl">w₂ <input type="range" id="nw2" min="-2" max="2" step="0.05" value="-0.6"></label>
+      </div>
+      <div class="cap" id="neuronReadout">weighted sum → sigmoid → output</div>
+    </div>
+    <div class="math reveal">$$a = \sigma\!\left(\textstyle\sum_i w_i x_i + b\right)$$</div>
+    <p class="reveal">Drag the sliders. Notice how positive weights push the output up and
+      negative ones pull it down — the neuron is just learning to agree or disagree with its inputs.</p>
+  </div>
+</section>
+
+<!-- ============ NETWORK ============ -->
+<section id="network">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 1 · Chapter 2</span>
+      <h2>Stacking neurons into a network</h2>
+      <p>One neuron can only draw a single line through your data. Chain neurons into
+        <strong>layers</strong> and suddenly you can carve out curved, tangled decision boundaries.
+        The book builds a network with an <strong>input layer</strong>, one or more
+        <strong>hidden layers</strong>, and an <strong>output layer</strong>.</p>
+    </div>
+    <div class="figure reveal">
+      <canvas id="networkCanvas" height="380"></canvas>
+      <div class="controls">
+        <button class="btn" id="netPulse">Send a signal →</button>
+        <button class="btn" id="netRandom">Randomise weights</button>
+      </div>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--blue)"></span>positive weight</span>
+        <span><span class="sw" style="background:var(--red)"></span>negative weight</span>
+        <span><span class="sw" style="background:var(--accent)"></span>activation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SIGMOID ============ -->
+<section id="sigmoid">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 1 · Chapter 3</span>
+      <h2>The activation function: squashing to a number</h2>
+      <p>The <strong>sigmoid</strong> $\sigma(x)=\frac{1}{1+e^{-x}}$ maps any real number onto
+        $(0,1)$. That's what lets the network talk about "how much" something is true.
+        The book uses it as the activation for every neuron.</p>
+    </div>
+    <div class="figure reveal">
+      <canvas id="sigmoidCanvas" height="320"></canvas>
+      <div class="controls">
+        <label class="ctrl">input x <input type="range" id="sigX" min="-6" max="6" step="0.05" value="0"></label>
+        <span class="pill" id="sigReadout"></span>
+      </div>
+    </div>
+    <p class="reveal">Flat at the ends, steep in the middle. That steepness is exactly the
+      <strong>gradient</strong> the network will use to learn — and the flatness is why
+      training can stall if weights get too large.</p>
+  </div>
+</section>
+
+<!-- ============ FORWARD ============ -->
+<section id="forward">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 2 · Making the network</span>
+      <h2>The forward pass</h2>
+      <p>To classify something, data flows <strong>left to right</strong>: inputs are weighted,
+        summed, activated, and handed to the next layer. Each layer transforms the representation
+        until the output layer produces a score per class.</p>
+    </div>
+    <div class="figure reveal">
+      <canvas id="forwardCanvas" height="360"></canvas>
+      <div class="controls">
+        <button class="btn primary" id="fwdRun">▶ Run forward pass</button>
+        <button class="btn" id="fwdReset">Reset</button>
+      </div>
+      <div class="cap" id="fwdReadout">watch the signal propagate layer by layer</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOSS ============ -->
+<section id="loss">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 1 · Chapter 5</span>
+      <h2>Measuring wrongness: the loss</h2>
+      <p>How do we know if the network is any good? We compare its output to the truth with a
+        <strong>loss function</strong>. The book uses the <strong>mean squared error</strong> /
+        cross-entropy style loss: small when predictions are right, large when they're wrong.</p>
+    </div>
+    <div class="figure reveal">
+      <canvas id="lossCanvas" height="300"></canvas>
+      <div class="controls">
+        <label class="ctrl">prediction <input type="range" id="lossPred" min="0" max="1" step="0.01" value="0.2"></label>
+        <span class="pill" id="lossReadout"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GRADIENT ============ -->
+<section id="gradient">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 1 · Chapter 6</span>
+      <h2>Gradient descent: rolling downhill</h2>
+      <p>Learning means finding weights that make the loss small. The trick is
+        <strong>gradient descent</strong>: compute how the loss changes with each weight, then
+        nudge every weight a little <em>downhill</em>. Repeat forever.</p>
+    </div>
+    <div class="figure reveal">
+      <canvas id="gradCanvas" height="340"></canvas>
+      <div class="controls">
+        <button class="btn primary" id="gradRun">▶ Start descent</button>
+        <label class="ctrl">learning rate <input type="range" id="gradLR" min="0.01" max="0.5" step="0.01" value="0.1"></label>
+      </div>
+      <div class="cap">the ball rolls to the lowest point — that's a trained weight</div>
+    </div>
+    <div class="math reveal">$$w \leftarrow w - \eta \, \frac{\partial L}{\partial w}$$</div>
+  </div>
+</section>
+
+<!-- ============ BACKPROP ============ -->
+<section id="backprop">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 1 · Chapter 6 · the clever bit</span>
+      <h2>Backpropagation: blame flows backwards</h2>
+      <p>To update a weight deep in the network we need to know how much it contributed to the
+        error. <strong>Backpropagation</strong> uses the chain rule to pass that blame backwards,
+        layer by layer, computing each weight's gradient as it goes.</p>
+    </div>
+    <div class="figure reveal">
+      <canvas id="backpropCanvas" height="360"></canvas>
+      <div class="controls">
+        <button class="btn primary" id="bpRun">▶ Backpropagate</button>
+      </div>
+      <div class="cap">error signal travels right → left, gradients accumulate</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRAIN ============ -->
+<section id="train">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 3 · Implementing the network</span>
+      <h2>Training on real digits</h2>
+      <p>Now it all comes together: feed in handwritten digits (the MNIST dataset), run a forward
+        pass, measure the loss, backpropagate, nudge the weights. Do that thousands of times and the
+        network learns to recognise digits on its own.</p>
+    </div>
+    <div class="figure reveal">
+      <canvas id="trainCanvas" height="360"></canvas>
+      <div class="controls">
+        <button class="btn primary" id="trainRun">▶ Train</button>
+        <button class="btn" id="trainStep">Step</button>
+        <button class="btn" id="trainReset">Reset</button>
+        <span class="pill" id="trainReadout">epoch 0 · loss –</span>
+      </div>
+    </div>
+    <p class="reveal">This is a live, simplified simulation of that loop. Watch the loss curve fall
+      as the weights adapt — that falling line <em>is</em> the network learning.</p>
+  </div>
+</section>
+
+<!-- ============ CODE ============ -->
+<section id="code">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">Part 2–3 · the actual book</span>
+      <h2>From pictures to Python</h2>
+      <p>The book's whole point is that you build this yourself, in plain Python with numpy — no
+        deep-learning framework. Here's the shape of the core training loop it walks you through.</p>
+    </div>
+    <pre class="code reveal"><span class="c"># one training step, straight from the book's approach</span>
+<span class="k">def</span> <span class="f">training</span>(epoch):
+    <span class="k">for</span> i <span class="k">in</span> range(<span class="n">training_data_size</span>):
+        <span class="c"># forward: input -&gt; hidden -&gt; output</span>
+        layer_outputs = [layer_inputs]
+        <span class="k">for</span> layer <span class="k">in</span> layers:
+            layer_inputs = <span class="f">sigmoid</span>(numpy.dot(layer_inputs, layer[<span class="s">"w"</span>]) + layer[<span class="s">"b"</span>])
+            layer_outputs.append(layer_inputs)
+        <span class="c"># loss, then backprop + weight update</span>
+        loss = <span class="f">loss_function</span>(layer_outputs[<span class="n">-1</span>], target)
+        <span class="f">backpropagate</span>(layer_outputs, target)
+        <span class="f">update_weights</span>(learning_rate)</pre>
+    <div class="grid2 reveal">
+      <div class="figure" style="margin:0">
+        <h3 style="margin-top:0">Part 1 — How they work</h3>
+        <p style="margin:0;font-size:0.9rem">Neurons, layers, the sigmoid, gradient descent and the
+          calculus behind it. All the theory you need, gently.</p>
+      </div>
+      <div class="figure" style="margin:0">
+        <h3 style="margin-top:0">Part 2–4 — Build it</h3>
+        <p style="margin:0;font-size:0.9rem">Write the network in Python, train it on MNIST, then
+          improve it, add convolutions, and even run it on a Raspberry Pi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built as a visual companion to <strong>Make Your Own Neural Network</strong> by Tariq Rashid.
+      All animations are drawn live in canvas — no video, no images, just math.
+      <a href="#top">back to top ↑</a></p>
+  </div>
+</footer>
+
+<script src="js/core.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
