@@ -1,4 +1,4 @@
-/* ===== core.js — canvas + animation + reveal helpers ===== */
+/* ===== core.js: canvas + animation + reveal helpers ===== */
 "use strict";
 
 const C = {

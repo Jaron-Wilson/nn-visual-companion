@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Make Your Own Neural Network — a visual journey</title>
+  <title>Make Your Own Neural Network: a visual journey</title>
   <meta name="description" content="An interactive, animated companion to Tariq Rashid's 'Make Your Own Neural Network'. Watch neurons, gradients and training come alive.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
@@ -36,14 +36,14 @@
   <div class="wrap">
     <span class="kicker">Tariq Rashid · visual companion</span>
     <h1>Make Your Own<br><span class="grad">Neural Network</span></h1>
-    <p class="lede">An animated walk-through of the whole book. Every idea — neurons,
-      gradients, backpropagation, training — drawn live so you can <em>see</em> the math
+    <p class="lede">An animated walk-through of the whole book. Every idea (neurons,
+      gradients, backpropagation, training) drawn live so you can <em>see</em> the math
       instead of just reading it.</p>
     <div style="margin-top:28px">
       <a class="btn primary" href="#neuron" style="display:inline-block;padding:12px 22px;border-radius:10px;background:var(--accent);color:#14100a;font-weight:700;font-family:var(--mono);font-size:0.85rem">Start with a single neuron</a>
     </div>
   </div>
-  <div class="scroll-cue">scroll ↓</div>
+  <div class="scroll-cue">scroll down</div>
 </header>
 
 <!-- ============ NEURON ============ -->
@@ -54,7 +54,7 @@
       <h2>Everything starts with one neuron</h2>
       <p>A neuron takes several <strong>inputs</strong>, multiplies each by a <strong>weight</strong>,
         adds them up, and squashes the result through an <strong>activation function</strong>.
-        That's the whole idea — everything else is just doing this millions of times.</p>
+        That's the whole idea. Everything else is just doing this millions of times.</p>
     </div>
     <div class="figure reveal">
       <canvas id="neuronCanvas" height="300"></canvas>
@@ -64,11 +64,11 @@
         <label class="ctrl">w₁ <input type="range" id="nw1" min="-2" max="2" step="0.05" value="0.8"></label>
         <label class="ctrl">w₂ <input type="range" id="nw2" min="-2" max="2" step="0.05" value="-0.6"></label>
       </div>
-      <div class="cap" id="neuronReadout">weighted sum → sigmoid → output</div>
+      <div class="cap" id="neuronReadout">weighted sum, sigmoid, output</div>
     </div>
     <div class="math reveal">$$a = \sigma\!\left(\textstyle\sum_i w_i x_i + b\right)$$</div>
     <p class="reveal">Drag the sliders. Notice how positive weights push the output up and
-      negative ones pull it down — the neuron is just learning to agree or disagree with its inputs.</p>
+      negative ones pull it down. The neuron is just learning to agree or disagree with its inputs.</p>
   </div>
 </section>
 
@@ -86,7 +86,7 @@
     <div class="figure reveal">
       <canvas id="networkCanvas" height="380"></canvas>
       <div class="controls">
-        <button class="btn" id="netPulse">Send a signal →</button>
+        <button class="btn" id="netPulse">Send a signal</button>
         <button class="btn" id="netRandom">Randomise weights</button>
       </div>
       <div class="legend">
@@ -116,7 +116,7 @@
       </div>
     </div>
     <p class="reveal">Flat at the ends, steep in the middle. That steepness is exactly the
-      <strong>gradient</strong> the network will use to learn — and the flatness is why
+      <strong>gradient</strong> the network will use to learn, and the flatness is why
       training can stall if weights get too large.</p>
   </div>
 </section>
@@ -178,7 +178,7 @@
         <button class="btn primary" id="gradRun">▶ Start descent</button>
         <label class="ctrl">learning rate <input type="range" id="gradLR" min="0.01" max="0.5" step="0.01" value="0.1"></label>
       </div>
-      <div class="cap">the ball rolls to the lowest point — that's a trained weight</div>
+      <div class="cap">the ball rolls to the lowest point. That's a trained weight</div>
     </div>
     <div class="math reveal">$$w \leftarrow w - \eta \, \frac{\partial L}{\partial w}$$</div>
   </div>
@@ -199,7 +199,7 @@
       <div class="controls">
         <button class="btn primary" id="bpRun">▶ Backpropagate</button>
       </div>
-      <div class="cap">error signal travels right → left, gradients accumulate</div>
+      <div class="cap">error signal travels right to left, gradients accumulate</div>
     </div>
   </div>
 </section>
@@ -224,7 +224,7 @@
       </div>
     </div>
     <p class="reveal">This is a live, simplified simulation of that loop. Watch the loss curve fall
-      as the weights adapt — that falling line <em>is</em> the network learning.</p>
+      as the weights adapt. That falling line <em>is</em> the network learning.</p>
   </div>
 </section>
 
@@ -234,7 +234,7 @@
     <div class="reveal">
       <span class="kicker">Part 2–3 · the actual book</span>
       <h2>From pictures to Python</h2>
-      <p>The book's whole point is that you build this yourself, in plain Python with numpy — no
+      <p>The book's whole point is that you build this yourself, in plain Python with numpy. No
         deep-learning framework. Here's the shape of the core training loop it walks you through.</p>
     </div>
     <pre class="code reveal"><span class="c"># one training step, straight from the book's approach</span>
@@ -251,12 +251,12 @@
         <span class="f">update_weights</span>(learning_rate)</pre>
     <div class="grid2 reveal">
       <div class="figure" style="margin:0">
-        <h3 style="margin-top:0">Part 1 — How they work</h3>
+        <h3 style="margin-top:0">Part 1: How they work</h3>
         <p style="margin:0;font-size:0.9rem">Neurons, layers, the sigmoid, gradient descent and the
           calculus behind it. All the theory you need, gently.</p>
       </div>
       <div class="figure" style="margin:0">
-        <h3 style="margin-top:0">Part 2–4 — Build it</h3>
+        <h3 style="margin-top:0">Part 2-4: Build it</h3>
         <p style="margin:0;font-size:0.9rem">Write the network in Python, train it on MNIST, then
           improve it, add convolutions, and even run it on a Raspberry Pi.</p>
       </div>
@@ -267,8 +267,8 @@
 <footer>
   <div class="wrap">
     <p>Built as a visual companion to <strong>Make Your Own Neural Network</strong> by Tariq Rashid.
-      All animations are drawn live in canvas — no video, no images, just math.
-      <a href="#top">back to top ↑</a></p>
+      All animations are drawn live in canvas. No video, no images, just math.
+      <a href="#top">back to top</a></p>
   </div>
 </footer>
 

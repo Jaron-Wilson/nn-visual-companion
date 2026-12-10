@@ -1,4 +1,4 @@
-/* ===== animations.js — every canvas on the page ===== */
+/* ===== animations.js: every canvas on the page ===== */
 "use strict";
 
 /* ---------- helpers ---------- */
@@ -24,7 +24,7 @@ const navIO = new IntersectionObserver((es) => {
 sections.forEach(s => s && navIO.observe(s));
 
 /* =========================================================
-   HERO — ambient animated network
+   HERO: ambient animated network
    ========================================================= */
 function heroAnimation() {
   const canvas = el("heroCanvas");
@@ -60,7 +60,7 @@ function heroAnimation() {
 }
 
 /* =========================================================
-   NEURON — interactive weighted sum
+   NEURON: interactive weighted sum
    ========================================================= */
 function neuronAnimation() {
   const canvas = el("neuronCanvas");
@@ -144,7 +144,7 @@ function neuronAnimation() {
     ctx.beginPath(); ctx.moveTo(cx + 26, cy); ctx.lineTo(px - 8, cy); ctx.stroke();
     drawText(ctx, out.toFixed(3), px + pw + 24, cy, { color: C.accent, size: 14 });
 
-    readout.textContent = `${w1.toFixed(2)}·${x1.toFixed(2)} + ${w2.toFixed(2)}·${x2.toFixed(2)} = ${sum.toFixed(2)}  →  σ = ${out.toFixed(3)}`;
+    readout.textContent = `${w1.toFixed(2)}·${x1.toFixed(2)} + ${w2.toFixed(2)}·${x2.toFixed(2)} = ${sum.toFixed(2)}  to σ = ${out.toFixed(3)}`;
   }
 
   Object.values(sliders).forEach(s => s.addEventListener("input", draw));
@@ -153,7 +153,7 @@ function neuronAnimation() {
 }
 
 /* =========================================================
-   NETWORK — full network, pulse + randomise
+   NETWORK: full network, pulse + randomise
    ========================================================= */
 function networkAnimation() {
   const canvas = el("networkCanvas");
@@ -201,7 +201,7 @@ function networkAnimation() {
 }
 
 /* =========================================================
-   SIGMOID — curve with draggable point
+   SIGMOID: curve with draggable point
    ========================================================= */
 function sigmoidAnimation() {
   const canvas = el("sigmoidCanvas");
@@ -259,7 +259,7 @@ function sigmoidAnimation() {
 }
 
 /* =========================================================
-   FORWARD — animated forward pass
+   FORWARD: animated forward pass
    ========================================================= */
 function forwardAnimation() {
   const canvas = el("forwardCanvas");
@@ -305,7 +305,7 @@ function forwardAnimation() {
 }
 
 /* =========================================================
-   LOSS — MSE-style curve vs prediction
+   LOSS: MSE-style curve vs prediction
    ========================================================= */
 function lossAnimation() {
   const canvas = el("lossCanvas");
@@ -344,7 +344,7 @@ function lossAnimation() {
     ctx.setLineDash([]);
     drawText(ctx, "prediction", ox + pw / 2, oy + ph + 18, { color: C.faint, size: 12 });
     drawText(ctx, "loss", ox - 22, oy + ph / 2, { color: C.faint, size: 12 });
-    readout.textContent = `prediction ${p.toFixed(2)} → loss ${loss.toFixed(3)}`;
+    readout.textContent = `prediction ${p.toFixed(2)} to loss ${loss.toFixed(3)}`;
   }
   slider.addEventListener("input", draw);
   draw();
@@ -352,7 +352,7 @@ function lossAnimation() {
 }
 
 /* =========================================================
-   GRADIENT DESCENT — ball rolling down a parabola
+   GRADIENT DESCENT: ball rolling down a parabola
    ========================================================= */
 function gradientAnimation() {
   const canvas = el("gradCanvas");
@@ -424,7 +424,7 @@ function gradientAnimation() {
 }
 
 /* =========================================================
-   BACKPROP — error flowing backwards
+   BACKPROP: error flowing backwards
    ========================================================= */
 function backpropAnimation() {
   const canvas = el("backpropCanvas");
@@ -469,7 +469,7 @@ function backpropAnimation() {
 }
 
 /* =========================================================
-   TRAIN — simplified live training sim
+   TRAIN: simplified live training sim
    ========================================================= */
 function trainAnimation() {
   const canvas = el("trainCanvas");
@@ -500,7 +500,7 @@ function trainAnimation() {
       ctx.stroke();
     }
     drawText(ctx, "loss", ox - 20, oy + ph / 2, { color: C.faint, size: 12 });
-    drawText(ctx, "training steps →", ox + pw / 2, oy + ph + 18, { color: C.faint, size: 11 });
+    drawText(ctx, "training steps", ox + pw / 2, oy + ph + 18, { color: C.faint, size: 11 });
   }
 
   function tick() {
